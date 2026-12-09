@@ -1,0 +1,55 @@
+{% load i18n %}
+{% with current=request.resolver_match.url_name %}
+<aside class="sidebar" id="sidebar" aria-label="{% translate 'Main navigation' %}">
+    <div class="sidebar-header">
+        <a href="{% url 'home' %}" class="sidebar-logo">
+            <div class="sidebar-logo-icon">MS</div>
+            <span class="sidebar-logo-text">Macros</span>
+        </a>
+    </div>
+
+    <nav class="sidebar-content">
+        <div class="sidebar-section">
+            <h2 class="sidebar-title">{% translate 'Pages' %}</h2>
+            <ul class="sidebar-nav">
+                <li>
+                    <a href="{% url 'home' %}" class="{% if current == 'home' %}active{% endif %}" title="{% translate 'Home' %}"{% if current == 'home' %} aria-current="page"{% endif %}>
+                        <span class="sidebar-icon"><i class="fa-solid fa-house" aria-hidden="true"></i></span>
+                        <span class="sidebar-text">{% translate 'Home' %}</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="{% url 'nazariy_qisim' %}" class="{% if current == 'nazariy_qisim' %}active{% endif %}" title="{% translate 'Theory' %}"{% if current == 'nazariy_qisim' %} aria-current="page"{% endif %}>
+                        <span class="sidebar-icon"><i class="fa-solid fa-brain" aria-hidden="true"></i></span>
+                        <span class="sidebar-text">{% translate 'Theory' %}</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="{% url 'amaliy_qisim' %}" class="{% if current == 'amaliy_qisim' %}active{% endif %}" title="{% translate 'Practice' %}"{% if current == 'amaliy_qisim' %} aria-current="page"{% endif %}>
+                        <span class="sidebar-icon"><i class="fa-solid fa-shapes" aria-hidden="true"></i></span>
+                        <span class="sidebar-text">{% translate 'Practice' %}</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="{% url 'video_qism' %}" class="{% if current == 'video_qism' %}active{% endif %}" title="{% translate 'Media' %}"{% if current == 'video_qism' %} aria-current="page"{% endif %}>
+                        <span class="sidebar-icon"><i class="fa-solid fa-circle-play" aria-hidden="true"></i></span>
+                        <span class="sidebar-text">{% translate 'Media' %}</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="{% url 'test_list' %}" class="{% if current == 'test_list' %}active{% endif %}" title="{% translate 'Tests' %}"{% if current == 'test_list' %} aria-current="page"{% endif %}>
+                        <span class="sidebar-icon"><i class="fa-solid fa-file-pen" aria-hidden="true"></i></span>
+                        <span class="sidebar-text">{% translate 'Tests' %}</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="{% url 'topshiriq_list' %}" class="{% if current == 'topshiriq_list' %}active{% endif %}" title="{% translate 'Assignments' %}"{% if current == 'topshiriq_list' %} aria-current="page"{% endif %}>
+                        <span class="sidebar-icon"><i class="fa-solid fa-list-check" aria-hidden="true"></i></span>
+                        <span class="sidebar-text">{% translate 'Assignments' %}</span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+</aside>
+{% endwith %}

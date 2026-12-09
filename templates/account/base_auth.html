@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block extra_head %}
+    <link rel="stylesheet" href="{% static 'css/account/auth.css' %}">
+{% endblock %}
+
+{% block body_class %}auth-page{% endblock %}
+
+{% block body %}
+{% include 'macros/base/loader.html' %}
+<div class="auth-topbar">
+    {% include 'partials/preferences.html' %}
+</div>
+{% include 'partials/messages.html' %}
+<main class="auth-content">
+    <div class="container">
+        <div class="left">
+            {% block form %}{% endblock %}
+        </div>
+        {% block aside %}
+        <div class="right">
+            <img src="{% static 'images/account/banner_login.png' %}" alt="">
+        </div>
+        {% endblock %}
+    </div>
+</main>
+{% endblock %}

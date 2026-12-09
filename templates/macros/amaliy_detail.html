@@ -1,0 +1,67 @@
+{% extends "macros/base.html" %}
+{% load i18n static %}
+
+{% block title %}{{ mavzu.title }} | MS Macros{% endblock %}
+{% block page_css %}<link rel="stylesheet" href="{% static 'css/macros/mavzu.css' %}">{% endblock %}
+
+{% block content %}
+<div class="back-nav">
+    <a href="{% url 'amaliy_qisim' %}" class="back-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M19 12H5"></path>
+            <path d="M12 19l-7-7 7-7"></path>
+        </svg>
+        {% translate 'All practical topics' %}
+    </a>
+</div>
+
+<div class="lesson-header">
+    <h1 class="lesson-title">{{ mavzu.title }}</h1>
+    <p class="lesson-subtitle">{{ mavzu.task_description }}</p>
+</div>
+
+<div class="content-section">
+    <div class="section-header">
+        <span class="section-icon" aria-hidden="true">🧭</span>
+        <h2 class="section-title">{% translate 'Steps' %}</h2>
+    </div>
+    <div class="section-content">
+        {% for sentence in mavzu.step_guide_list %}
+        <p>{{ sentence }}.</p>
+        {% endfor %}
+    </div>
+</div>
+
+{% if mavzu.code_example %}
+    {% include 'macros/partials/code_block.html' with code=mavzu.code_example %}
+{% endif %}
+
+{% if mavzu.explanation %}
+<div class="content-section">
+    <div class="section-header">
+        <span class="section-icon" aria-hidden="true">🧠</span>
+        <h2 class="section-title">{% translate 'Explanation' %}</h2>
+    </div>
+    <div class="section-content">
+        <p class="explanation-text">{{ mavzu.explanation }}</p>
+    </div>
+</div>
+{% endif %}
+
+{% if mavzu.video_url %}
+    {% include 'macros/partials/video_player.html' with lesson=mavzu %}
+{% endif %}
+
+<div class="content-section">
+    <div class="section-header">
+        <span class="section-icon" aria-hidden="true">📎</span>
+        <h2 class="section-title">{% translate 'Practice file' %}</h2>
+    </div>
+    <div class="section-content">
+        <a href="{% url 'amaliy_mavzu_pdf' pk=mavzu.id %}" class="download-link">
+            <i class="fa-solid fa-file-pdf" aria-hidden="true"></i>
+            {% translate 'Download file' %}
+        </a>
+    </div>
+</div>
+{% endblock %}

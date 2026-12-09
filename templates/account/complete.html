@@ -1,0 +1,20 @@
+{% extends "account/base_auth.html" %}
+{% load i18n static %}
+
+{% block title %}{% translate 'Registration complete' %} | MS Macros{% endblock %}
+
+{% block extra_head %}
+    {{ block.super }}
+    <meta http-equiv="refresh" content="3;url={% url 'home' %}">
+{% endblock %}
+
+{% block form %}
+<div class="form form--center">
+    <img src="{% static 'images/account/result_suc.svg' %}" alt="" class="success-icon">
+    <h1>{% translate 'You have registered successfully' %}</h1>
+    <p>{% translate 'Please remember your registration details well or write them down somewhere.' %}</p>
+    <a href="{% url 'home' %}" class="btn-auth">{% translate 'Go to the main page' %}</a>
+</div>
+{% endblock %}
+
+{% block aside %}{% endblock %}

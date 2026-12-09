@@ -1,0 +1,16 @@
+{% load i18n static %}
+<div class="content-section">
+    <div class="section-header">
+        <span class="section-icon" aria-hidden="true">🎬</span>
+        <h2 class="section-title">{% translate 'Video guide' %}</h2>
+    </div>
+    <div class="section-content">
+        <button type="button" class="video-play-btn" data-embed-url="{{ lesson.get_embed_url }}"
+                aria-label="{% blocktranslate with title=lesson.title %}Play video: {{ title }}{% endblocktranslate %}">
+            <img src="{% static 'images/macros/preview.png' %}" alt="" class="video-thumbnail">
+        </button>
+        <iframe class="video-frame" title="{{ lesson.title }}"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen></iframe>
+    </div>
+</div>

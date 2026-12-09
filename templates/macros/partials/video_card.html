@@ -1,0 +1,25 @@
+{% load i18n static %}
+<div class="video-card">
+    <div class="video-thumbnail">
+        <img src="{% static 'images/macros/preview.png' %}" alt="" loading="lazy">
+        {% with duration=video.video_duration %}{% if duration %}<div class="video-duration">{{ duration }}</div>{% endif %}{% endwith %}
+    </div>
+    <div class="video-content">
+        <h3 class="video-title">{% blocktranslate with module=video.modul.id order=video.order %}Lesson {{ module }}.{{ order }}{% endblocktranslate %}<br>{{ video.title }}</h3>
+        <div class="video-meta">
+            <span class="video-author">{{ video.modul.name }}</span>
+        </div>
+    </div>
+    <div class="video-footer">
+        <div class="video-tags">
+            <span class="video-tag">MS | Macros</span>
+        </div>
+        <a href="{% url 'video_detail' video.id %}" class="video-action">
+            {% translate 'Watch' %}
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M5 12h14"></path>
+                <path d="M12 5l7 7-7 7"></path>
+            </svg>
+        </a>
+    </div>
+</div>

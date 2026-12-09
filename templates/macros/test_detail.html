@@ -1,0 +1,44 @@
+{% extends "macros/base.html" %}
+{% load i18n %}
+
+{% block title %}{{ modul.name }} | MS Macros{% endblock %}
+
+{% block content %}
+<section class="test">
+    <div class="test-sheet">
+        <h1>🧪 {% blocktranslate with name=modul.name %}{{ name }} test{% endblocktranslate %}</h1>
+
+        {% if savollar %}
+        <form method="post">
+            {% csrf_token %}
+            {% for savol in savollar %}
+            <fieldset class="question-card">
+                <legend class="question-text">{{ forloop.counter }}. {{ savol.question }}</legend>
+
+                <label class="option">
+                    <input type="radio" name="savol_{{ savol.id }}" value="A" required>
+                    A) {{ savol.option_a }}
+                </label>
+                <label class="option">
+                    <input type="radio" name="savol_{{ savol.id }}" value="B">
+                    B) {{ savol.option_b }}
+                </label>
+                <label class="option">
+                    <input type="radio" name="savol_{{ savol.id }}" value="C">
+                    C) {{ savol.option_c }}
+                </label>
+                <label class="option">
+                    <input type="radio" name="savol_{{ savol.id }}" value="D">
+                    D) {{ savol.option_d }}
+                </label>
+            </fieldset>
+            {% endfor %}
+
+            <button type="submit" class="submit-btn">✅ {% translate 'Submit answers' %}</button>
+        </form>
+        {% else %}
+        <div class="empty-state">{% translate 'This test has no questions yet.' %}</div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

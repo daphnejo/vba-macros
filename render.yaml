@@ -1,0 +1,26 @@
+databases:
+  - name: macrohub-db
+    plan: free
+    databaseName: macrohub
+    user: macrohub
+
+services:
+  - type: web
+    name: macrohub
+    runtime: python
+    plan: free
+    buildCommand: "bash build.sh"
+    startCommand: "gunicorn macrohub.wsgi:application"
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: macrohub-db
+          property: connectionString
+      - key: DJANGO_SECRET_KEY
+        generateValue: true
+      - key: DJANGO_DEBUG
+        value: "False"
+      - key: DJANGO_BEHIND_PROXY
+        value: "True"
+      - key: PYTHON_VERSION
+        value: "3.12.8"

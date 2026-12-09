@@ -1,0 +1,611 @@
+# MacroHub interface translations (ru).
+# Copyright (C) 2026 MacroHub
+# This file is distributed under the same license as the MacroHub project.
+# MacroHub team, 2026.
+
+msgid ""
+msgstr ""
+"Project-Id-Version: MacroHub\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-08 15:25+0500\n"
+"PO-Revision-Date: 2026-12-08 00:00+0000\n"
+"Last-Translator: MacroHub team\n"
+"Language-Team: MacroHub\n"
+"Language: ru\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=4; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
+"n%10<=4 && (n%100<12 || n%100>14) ? 1 : n%10==0 || (n%10>=5 && n%10<=9) || "
+"(n%100>=11 && n%100<=14)? 2 : 3);\n"
+
+#: .\account\models.py:10
+msgid "The e-mail address must be set."
+msgstr "Необходимо указать адрес электронной почты."
+
+#: .\account\models.py:23
+msgid "Superuser must have is_staff=True."
+msgstr "У суперпользователя должно быть is_staff=True."
+
+#: .\account\models.py:25
+msgid "Superuser must have is_superuser=True."
+msgstr "У суперпользователя должно быть is_superuser=True."
+
+#: .\account\services.py:55
+msgid "MacroHub verification code"
+msgstr "Код подтверждения"
+
+#: .\account\services.py:56
+#, python-format
+msgid "Your verification code: %(code)s"
+msgstr "Ваш код подтверждения: %(code)s"
+
+#: .\account\views.py:22
+msgid "Your session has expired. Please enter your e-mail again."
+msgstr "Срок сессии истёк. Пожалуйста, введите адрес электронной почты ещё раз."
+
+#: .\account\views.py:36
+msgid "Please enter a valid e-mail address."
+msgstr "Пожалуйста, введите корректный адрес электронной почты."
+
+#: .\account\views.py:60
+msgid "Incorrect password. Please try again."
+msgstr "Неверный пароль. Пожалуйста, попробуйте ещё раз."
+
+#: .\account\views.py:73
+msgid "Please enter your first and last name."
+msgstr "Пожалуйста, введите имя и фамилию."
+
+#: .\account\views.py:91
+msgid "The passwords do not match."
+msgstr "Пароли не совпадают."
+
+#: .\account\views.py:125
+msgid "Too many incorrect attempts."
+msgstr "Слишком много неверных попыток."
+
+#: .\account\views.py:128
+msgid "The code is incorrect."
+msgstr "Неверный код."
+
+#: .\account\views.py:134
+msgid "A verification code has been sent to your e-mail."
+msgstr "Код подтверждения отправлен на вашу почту."
+
+#: .\account\views.py:136
+msgid "We could not send the verification e-mail. Please try again later."
+msgstr "Не удалось отправить письмо с кодом. Пожалуйста, попробуйте позже."
+
+#: .\account\views.py:145
+msgid "Please complete the registration steps first."
+msgstr "Пожалуйста, сначала пройдите все шаги регистрации."
+
+#: .\account\views.py:151
+msgid "An account with this e-mail already exists. Please log in."
+msgstr "Аккаунт с этим адресом уже существует. Пожалуйста, войдите."
+
+#: .\macros\admin.py:76 .\templates\macros\topshiriq_detail.html:40
+msgid "Solution file"
+msgstr "Файл решения"
+
+#: .\macros\admin.py:81
+msgid "Download"
+msgstr "Скачать"
+
+#: .\macros\models.py:132
+msgid "Yuborilgan"
+msgstr "Отправлено"
+
+#: .\macros\models.py:133
+msgid "Tekshirilgan"
+msgstr "Проверено"
+
+#: .\macros\models.py:134
+msgid "Qaytarilgan"
+msgstr "Возвращено"
+
+#: .\macros\services.py:53
+msgid "Excellent"
+msgstr "Отлично"
+
+#: .\macros\services.py:54
+msgid "Good"
+msgstr "Хорошо"
+
+#: .\macros\services.py:55
+msgid "Satisfactory"
+msgstr "Удовлетворительно"
+
+#: .\macros\services.py:56
+msgid "Unsatisfactory"
+msgstr "Неудовлетворительно"
+
+#: .\macros\services.py:137
+msgid "Please choose a file to upload."
+msgstr "Пожалуйста, выберите файл для загрузки."
+
+#: .\macros\services.py:140
+msgid "This file type is not allowed."
+msgstr "Этот тип файла не разрешён."
+
+#: .\macros\services.py:142
+#, python-format
+msgid "The file is too large (maximum %(size)s MB)."
+msgstr "Файл слишком большой (максимум %(size)s МБ)."
+
+#: .\macros\views.py:65
+msgid "An error occurred while generating the PDF."
+msgstr "Произошла ошибка при создании PDF."
+
+#: .\macros\views.py:105 .\templates\macros\test_detail.html:40
+msgid "This test has no questions yet."
+msgstr "В этом тесте пока нет вопросов."
+
+#: .\macros\views.py:143
+msgid "The assignment was submitted successfully!"
+msgstr "Задание успешно отправлено!"
+
+#: .\templates\account\complete.html:4
+msgid "Registration complete"
+msgstr "Регистрация завершена"
+
+#: .\templates\account\complete.html:14
+msgid "You have registered successfully"
+msgstr "Вы успешно зарегистрировались"
+
+#: .\templates\account\complete.html:15
+msgid ""
+"Please remember your registration details well or write them down somewhere."
+msgstr "Пожалуйста, хорошо запомните свои регистрационные данные или запишите их."
+
+#: .\templates\account\complete.html:16
+msgid "Go to the main page"
+msgstr "Перейти на главную страницу"
+
+#: .\templates\account\email.html:4 .\templates\account\email.html:8
+msgid "Welcome"
+msgstr "Добро пожаловать"
+
+#: .\templates\account\email.html:9
+msgid "Enter your e-mail to log in or create an account."
+msgstr "Введите адрес электронной почты, чтобы войти или создать аккаунт."
+
+#: .\templates\account\email.html:12 .\templates\account\email.html:14
+msgid "E-mail"
+msgstr "Электронная почта"
+
+#: .\templates\account\email.html:15 .\templates\account\name.html:17
+msgid "Continue"
+msgstr "Продолжить"
+
+#: .\templates\account\login_password.html:4
+#: .\templates\account\login_password.html:8
+msgid "Enter your password"
+msgstr "Введите пароль"
+
+#: .\templates\account\login_password.html:11
+#: .\templates\account\login_password.html:13
+msgid "Password"
+msgstr "Пароль"
+
+#: .\templates\account\login_password.html:14
+#: .\templates\macros\base\header.html:26
+msgid "Log in"
+msgstr "Войти"
+
+#: .\templates\account\login_password.html:16
+msgid "Use a different e-mail"
+msgstr "Использовать другой адрес"
+
+#: .\templates\account\name.html:4 .\templates\account\name.html:8
+msgid "Sign up"
+msgstr "Регистрация"
+
+#: .\templates\account\name.html:11
+msgid "First name"
+msgstr "Имя"
+
+#: .\templates\account\name.html:13
+msgid "Enter your first name"
+msgstr "Введите имя"
+
+#: .\templates\account\name.html:14
+msgid "Last name"
+msgstr "Фамилия"
+
+#: .\templates\account\name.html:16
+msgid "Enter your last name"
+msgstr "Введите фамилию"
+
+#: .\templates\account\password.html:4 .\templates\account\password.html:8
+msgid "Create a password"
+msgstr "Создайте пароль"
+
+#: .\templates\account\password.html:11 .\templates\account\password.html:13
+msgid "New password"
+msgstr "Новый пароль"
+
+#: .\templates\account\password.html:14 .\templates\account\password.html:16
+msgid "Confirm password"
+msgstr "Подтверждение пароля"
+
+#: .\templates\account\password.html:17
+msgid "Set password"
+msgstr "Установить пароль"
+
+#: .\templates\account\verify.html:4 .\templates\account\verify.html:8
+msgid "Confirm your e-mail"
+msgstr "Подтверждение почты"
+
+#: .\templates\account\verify.html:10
+#, python-format
+msgid "We sent a 6-digit code to %(email)s."
+msgstr "Мы отправили 6-значный код на %(email)s."
+
+#: .\templates\account\verify.html:14
+msgid "Verification code"
+msgstr "Код подтверждения"
+
+#: .\templates\account\verify.html:18
+msgid "Please enter the 6-digit numeric code."
+msgstr "Пожалуйста, введите 6-значный цифровой код."
+
+#: .\templates\account\verify.html:20
+msgid "Confirm"
+msgstr "Подтвердить"
+
+#: .\templates\account\verify.html:22
+msgid "Send a new code"
+msgstr "Отправить новый код"
+
+#: .\templates\macros\amaliy.html:4 .\templates\macros\base\sidebar.html:28
+#: .\templates\macros\base\sidebar.html:30
+msgid "Practice"
+msgstr "Практика"
+
+#: .\templates\macros\amaliy.html:7
+msgid "Practical exercises"
+msgstr "Практические занятия"
+
+#: .\templates\macros\amaliy.html:8
+msgid "Reinforce the theory by learning through real examples."
+msgstr "Закрепляйте теорию, изучая реальные примеры."
+
+#: .\templates\macros\amaliy.html:9 .\templates\macros\index.html:9
+#: .\templates\macros\nazariy.html:9 .\templates\macros\test.html:9
+#: .\templates\macros\video.html:9
+msgid "Get started"
+msgstr "Начать"
+
+#: .\templates\macros\amaliy.html:10 .\templates\macros\index.html:10
+#: .\templates\macros\index.html:19 .\templates\macros\nazariy.html:10
+#: .\templates\macros\test.html:10 .\templates\macros\video.html:19
+msgid "Videos"
+msgstr "Видео"
+
+#: .\templates\macros\amaliy.html:31 .\templates\macros\mavzu_detail.html:19
+#: .\templates\macros\nazariy.html:31
+#: .\templates\macros\partials\video_card.html:8
+#, python-format
+msgid "Lesson %(module)s.%(order)s"
+msgstr "Урок %(module)s.%(order)s"
+
+#: .\templates\macros\amaliy.html:36 .\templates\macros\nazariy.html:36
+msgid "There are no lessons in this module yet."
+msgstr "В этом модуле пока нет уроков."
+
+#: .\templates\macros\amaliy.html:41
+msgid "No practical exercises yet."
+msgstr "Практических занятий пока нет."
+
+#: .\templates\macros\amaliy_detail.html:14
+msgid "All practical topics"
+msgstr "Все практические темы"
+
+#: .\templates\macros\amaliy_detail.html:26
+msgid "Steps"
+msgstr "Шаги"
+
+#: .\templates\macros\amaliy_detail.html:43
+#: .\templates\macros\mavzu_detail.html:40
+msgid "Explanation"
+msgstr "Объяснение"
+
+#: .\templates\macros\amaliy_detail.html:58
+msgid "Practice file"
+msgstr "Практический файл"
+
+#: .\templates\macros\amaliy_detail.html:63
+msgid "Download file"
+msgstr "Скачать файл"
+
+#: .\templates\macros\amaliy_pdf.html:46
+msgid "Task description"
+msgstr "Описание задания"
+
+#: .\templates\macros\amaliy_pdf.html:49
+msgid "Step-by-step guide"
+msgstr "Пошаговая инструкция"
+
+#: .\templates\macros\amaliy_pdf.html:55
+#: .\templates\macros\partials\code_block.html:6
+msgid "Code example"
+msgstr "Пример кода"
+
+#: .\templates\macros\amaliy_pdf.html:60
+msgid "Additional explanation"
+msgstr "Дополнительное объяснение"
+
+#: .\templates\macros\amaliy_pdf.html:64
+msgid "Created"
+msgstr "Создано"
+
+#: .\templates\macros\base\header.html:6
+msgid "Toggle sidebar"
+msgstr "Показать/скрыть боковую панель"
+
+#: .\templates\macros\base\header.html:21
+msgid "Log out"
+msgstr "Выйти"
+
+#: .\templates\macros\base\sidebar.html:3
+msgid "Main navigation"
+msgstr "Основная навигация"
+
+#: .\templates\macros\base\sidebar.html:13
+msgid "Pages"
+msgstr "Страницы"
+
+#: .\templates\macros\base\sidebar.html:16
+#: .\templates\macros\base\sidebar.html:18 .\templates\macros\index.html:4
+msgid "Home"
+msgstr "Главная"
+
+#: .\templates\macros\base\sidebar.html:22
+#: .\templates\macros\base\sidebar.html:24 .\templates\macros\nazariy.html:4
+msgid "Theory"
+msgstr "Теория"
+
+#: .\templates\macros\base\sidebar.html:34
+#: .\templates\macros\base\sidebar.html:36 .\templates\macros\video.html:4
+msgid "Media"
+msgstr "Медиа"
+
+#: .\templates\macros\base\sidebar.html:40
+#: .\templates\macros\base\sidebar.html:42 .\templates\macros\test.html:4
+msgid "Tests"
+msgstr "Тесты"
+
+#: .\templates\macros\base\sidebar.html:46
+#: .\templates\macros\base\sidebar.html:48
+#: .\templates\macros\topshiriqlar.html:4
+#: .\templates\macros\topshiriqlar.html:8
+msgid "Assignments"
+msgstr "Задания"
+
+#: .\templates\macros\index.html:7
+msgid "MS Macros lessons"
+msgstr "Уроки MS Macros"
+
+#: .\templates\macros\index.html:8
+msgid ""
+"MS | Macros is a platform that helps you learn Microsoft Office macros. You "
+"can get the material from paid courses for free. Everything in one place!"
+msgstr "MS | Macros — платформа, которая помогает изучать макросы Microsoft Office. Материалы платных курсов здесь доступны бесплатно. Всё в одном месте!"
+
+#: .\templates\macros\index.html:27 .\templates\macros\video.html:27
+msgid "No videos yet."
+msgstr "Видео пока нет."
+
+#: .\templates\macros\mavzu_detail.html:14
+msgid "All topics"
+msgstr "Все темы"
+
+#: .\templates\macros\mavzu_detail.html:26
+msgid "Theoretical concept"
+msgstr "Теоретическое понятие"
+
+#: .\templates\macros\nazariy.html:7
+msgid "Theoretical materials"
+msgstr "Теоретические материалы"
+
+#: .\templates\macros\nazariy.html:8
+msgid ""
+"All the theory about macros in one place — from the basics to advanced "
+"concepts."
+msgstr "Вся теория о макросах в одном месте — от основ до продвинутых понятий."
+
+#: .\templates\macros\nazariy.html:41
+msgid "No theoretical materials yet."
+msgstr "Теоретических материалов пока нет."
+
+#: .\templates\macros\partials\code_block.html:8
+msgid "Copied"
+msgstr "Скопировано"
+
+#: .\templates\macros\partials\code_block.html:13
+msgid "Copy"
+msgstr "Копировать"
+
+#: .\templates\macros\partials\video_card.html:18
+msgid "Watch"
+msgstr "Смотреть"
+
+#: .\templates\macros\partials\video_player.html:5
+msgid "Video guide"
+msgstr "Видеоинструкция"
+
+#: .\templates\macros\partials\video_player.html:9
+#, python-format
+msgid "Play video: %(title)s"
+msgstr "Воспроизвести видео: %(title)s"
+
+#: .\templates\macros\test.html:7
+msgid "MS Macros tests"
+msgstr "Тесты MS Macros"
+
+#: .\templates\macros\test.html:8
+msgid ""
+"In this section you will strengthen your theoretical knowledge of macros "
+"with tests."
+msgstr "В этом разделе вы закрепите теоретические знания о макросах с помощью тестов."
+
+#: .\templates\macros\test.html:17
+msgid "Online tests"
+msgstr "Онлайн-тесты"
+
+#: .\templates\macros\test.html:22
+#, python-format
+msgid "Test %(number)s"
+msgstr "Тест %(number)s"
+
+#: .\templates\macros\test.html:24
+msgid "Start the test"
+msgstr "Начать тест"
+
+#: .\templates\macros\test.html:27
+msgid "There are no tests yet."
+msgstr "Тестов пока нет."
+
+#: .\templates\macros\test_detail.html:9
+#, python-format
+msgid "%(name)s test"
+msgstr "Тест: %(name)s"
+
+#: .\templates\macros\test_detail.html:37
+msgid "Submit answers"
+msgstr "Отправить ответы"
+
+#: .\templates\macros\test_result.html:4 .\templates\macros\test_result.html:8
+msgid "Test result"
+msgstr "Результат теста"
+
+#: .\templates\macros\test_result.html:12
+#, python-format
+msgid ""
+"You answered <strong>%(correct)s</strong> out of <strong>%(total)s</strong> "
+"questions correctly."
+msgstr "Вы правильно ответили на <strong>%(correct)s</strong> из <strong>%(total)s</strong> вопросов."
+
+#: .\templates\macros\test_result.html:16
+msgid "Overall score"
+msgstr "Общий результат"
+
+#: .\templates\macros\test_result.html:17
+msgid "Grade"
+msgstr "Оценка"
+
+#: .\templates\macros\test_result.html:22
+msgid "Correct"
+msgstr "Правильно"
+
+#: .\templates\macros\test_result.html:26
+msgid "Incorrect"
+msgstr "Неправильно"
+
+#: .\templates\macros\test_result.html:31
+msgid "Back to other tests"
+msgstr "Вернуться к другим тестам"
+
+#: .\templates\macros\topshiriq_detail.html:12
+msgid "Requirements"
+msgstr "Требования"
+
+#: .\templates\macros\topshiriq_detail.html:15
+msgid "Deadline"
+msgstr "Срок сдачи"
+
+#: .\templates\macros\topshiriq_detail.html:16
+msgid "No deadline"
+msgstr "Без срока"
+
+#: .\templates\macros\topshiriq_detail.html:20
+msgid "Download the sample file"
+msgstr "Скачать файл-образец"
+
+#: .\templates\macros\topshiriq_detail.html:26
+msgid "Status"
+msgstr "Статус"
+
+#: .\templates\macros\topshiriq_detail.html:28
+msgid "Your submitted file"
+msgstr "Отправленный вами файл"
+
+#: .\templates\macros\topshiriq_detail.html:34
+msgid "Submit again"
+msgstr "Отправить повторно"
+
+#: .\templates\macros\topshiriq_detail.html:36
+msgid "Submit your solution"
+msgstr "Отправьте ваше решение"
+
+#: .\templates\macros\topshiriq_detail.html:42
+#, python-format
+msgid "Maximum size: %(size)s MB."
+msgstr "Максимальный размер: %(size)s МБ."
+
+#: .\templates\macros\topshiriq_detail.html:42
+msgid "Allowed formats"
+msgstr "Допустимые форматы"
+
+#: .\templates\macros\topshiriq_detail.html:43
+msgid "Comment"
+msgstr "Комментарий"
+
+#: .\templates\macros\topshiriq_detail.html:44
+msgid "Leave a comment (optional)"
+msgstr "Оставьте комментарий (необязательно)"
+
+#: .\templates\macros\topshiriq_detail.html:45
+msgid "Submit"
+msgstr "Отправить"
+
+#: .\templates\macros\topshiriq_detail.html:48
+msgid "This assignment has already been submitted."
+msgstr "Это задание уже отправлено."
+
+#: .\templates\macros\topshiriqlar.html:15
+msgid "Details"
+msgstr "Подробнее"
+
+#: .\templates\macros\topshiriqlar.html:18
+msgid "There are no assignments yet."
+msgstr "Заданий пока нет."
+
+#: .\templates\macros\video.html:7
+msgid "Video lessons on macros"
+msgstr "Видеоуроки по макросам"
+
+#: .\templates\macros\video.html:8
+msgid "Learn faster by watching — video guides for every topic!"
+msgstr "Учитесь быстрее, смотря видео — видеоинструкции по каждой теме!"
+
+#: .\templates\macros\video.html:10
+msgid "Topics"
+msgstr "Темы"
+
+#: .\templates\macros\video_detail.html:14
+msgid "All media lessons"
+msgstr "Все медиауроки"
+
+#: .\templates\macros\video_detail.html:27
+msgid "There is no video for this lesson yet."
+msgstr "Для этого урока пока нет видео."
+
+#: .\templates\partials\messages.html:7
+msgid "Close"
+msgstr "Закрыть"
+
+#: .\templates\partials\preferences.html:5
+#: .\templates\partials\preferences.html:10
+msgid "Choose language"
+msgstr "Выбрать язык"
+
+#: .\templates\partials\preferences.html:33
+#: .\templates\partials\preferences.html:34
+msgid "Switch to dark mode"
+msgstr "Включить тёмную тему"
+
+#: .\templates\partials\preferences.html:35
+msgid "Switch to light mode"
+msgstr "Включить светлую тему"

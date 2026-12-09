@@ -1,0 +1,44 @@
+{% extends "macros/base.html" %}
+{% load i18n %}
+
+{% block title %}{% translate 'Practice' %} | MS Macros{% endblock %}
+
+{% block content %}
+{% translate 'Practical exercises' as hero_title %}
+{% translate 'Reinforce the theory by learning through real examples.' as hero_description %}
+{% translate 'Get started' as primary_label %}
+{% translate 'Videos' as secondary_label %}
+{% if first_lesson %}{% url 'amaliy_detail' first_lesson.pk as primary_url %}{% endif %}
+{% url 'video_qism' as secondary_url %}
+{% include 'macros/partials/hero.html' %}
+
+<section>
+    {% for modul in modullar %}
+    <div class="section-header">
+        <h2 class="section-title">
+            <span class="section-title-icon">{{ modul.id }}</span>
+            {{ modul.name }}
+        </h2>
+    </div>
+    <div class="ag-format-container">
+        <div class="ag-courses_box">
+            {% for mavzu in modul.amaliymavzu_set.all %}
+            <div class="ag-courses_item ag-courses_item--practice">
+                <a href="{% url 'amaliy_detail' mavzu.id %}" class="ag-courses-item_link">
+                    <div class="ag-courses-item_bg"></div>
+                    <div class="ag-courses-item_title">{{ mavzu.title }}</div>
+                    <div class="ag-courses-item_date-box">
+                        <span class="ag-courses-item_date">{% blocktranslate with module=modul.id order=mavzu.order %}Lesson {{ module }}.{{ order }}{% endblocktranslate %}</span>
+                    </div>
+                </a>
+            </div>
+            {% empty %}
+            <div class="empty-state">{% translate 'There are no lessons in this module yet.' %}</div>
+            {% endfor %}
+        </div>
+    </div>
+    {% empty %}
+    <div class="empty-state"><i class="fa-solid fa-circle-info" aria-hidden="true"></i>{% translate 'No practical exercises yet.' %}</div>
+    {% endfor %}
+</section>
+{% endblock %}

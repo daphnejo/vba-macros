@@ -1,0 +1,24 @@
+{% comment %}
+Reusable hero banner.
+Context: hero_title, hero_description, primary_url, primary_label (optional), secondary_url, secondary_label
+{% endcomment %}
+<section class="hero">
+    <div class="hero-content">
+        <h1 class="hero-title">{{ hero_title }}</h1>
+        <p class="hero-description">{{ hero_description }}</p>
+        <div class="hero-buttons">
+            {% if primary_url %}<a href="{{ primary_url }}" class="btn btn-primary">{{ primary_label }}</a>{% endif %}
+            {% if secondary_url %}<a href="{{ secondary_url }}" class="btn btn-secondary">{{ secondary_label }}</a>{% endif %}
+        </div>
+    </div>
+
+    <div class="hero-image" aria-hidden="true">
+        <svg class="react-logo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <circle cx="12" cy="12" r="2"/>
+            <path d="M12 1a11 11 0 0 0-11 11 11 11 0 0 0 11 11 11 11 0 0 0 11-11A11 11 0 0 0 12 1zm0 19a8 8 0 0 1-8-8 8 8 0 0 1 8-8 8 8 0 0 1 8 8 8 8 0 0 1-8 8z"/>
+            <path d="M8 12a4 4 0 0 1 4-4 4 4 0 0 1 4 4 4 4 0 0 1-4 4 4 4 0 0 1-4-4z"/>
+            <path d="M12 2v4m0 12v4M2 12h4m12 0h4"/>
+            <path d="M4.93 4.93l2.83 2.83m8.48 8.48l2.83 2.83M4.93 19.07l2.83-2.83m8.48-8.48l2.83-2.83"/>
+        </svg>
+    </div>
+</section>

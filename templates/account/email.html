@@ -1,0 +1,18 @@
+{% extends "account/base_auth.html" %}
+{% load i18n %}
+
+{% block title %}{% translate 'Welcome' %} | MS Macros{% endblock %}
+
+{% block form %}
+<div class="form">
+    <h1>{% translate 'Welcome' %}</h1>
+    <p class="muted">{% translate 'Enter your e-mail to log in or create an account.' %}</p>
+    <form method="post">
+        {% csrf_token %}
+        <label for="email">{% translate 'E-mail' %}</label>
+        <input required type="email" name="email" id="email" value="{{ email|default:'' }}"
+               placeholder="{% translate 'E-mail' %}" autocomplete="email" autofocus>
+        <button type="submit" class="btn-auth">{% translate 'Continue' %}</button>
+    </form>
+</div>
+{% endblock %}

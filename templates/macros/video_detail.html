@@ -1,0 +1,30 @@
+{% extends "macros/base.html" %}
+{% load i18n static %}
+
+{% block title %}{{ video.title }} | MS Macros{% endblock %}
+{% block page_css %}<link rel="stylesheet" href="{% static 'css/macros/mavzu.css' %}">{% endblock %}
+
+{% block content %}
+<div class="back-nav">
+    <a href="{% url 'video_qism' %}" class="back-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M19 12H5"></path>
+            <path d="M12 19l-7-7 7-7"></path>
+        </svg>
+        {% translate 'All media lessons' %}
+    </a>
+</div>
+
+<div class="lesson-header">
+    <h1 class="lesson-title">{{ video.title }}</h1>
+    <p class="lesson-subtitle">{{ video.task_description }}</p>
+</div>
+
+{% if video.video_url %}
+    {% include 'macros/partials/video_player.html' with lesson=video %}
+{% else %}
+    <div class="content-section">
+        <p class="section-content">{% translate 'There is no video for this lesson yet.' %}</p>
+    </div>
+{% endif %}
+{% endblock %}

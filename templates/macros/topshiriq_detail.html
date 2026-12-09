@@ -1,0 +1,51 @@
+{% extends "macros/base.html" %}
+{% load i18n %}
+
+{% block title %}{{ topshiriq.title }} | MS Macros{% endblock %}
+
+{% block content %}
+<div class="assignment-detail">
+    <h1>📄 {{ topshiriq.title }}</h1>
+    <p class="desc">{{ topshiriq.description }}</p>
+
+    {% if topshiriq.requirements %}
+    <p class="desc"><strong>{% translate 'Requirements' %}:</strong> {{ topshiriq.requirements }}</p>
+    {% endif %}
+
+    <p class="info">🕓 {% translate 'Deadline' %}:
+        {% if topshiriq.deadline %}{{ topshiriq.deadline }}{% else %}{% translate 'No deadline' %} &#8734;{% endif %}
+    </p>
+
+    {% if topshiriq.example_file %}
+    <a href="{{ topshiriq.example_file.url }}" class="download" download>📎 {% translate 'Download the sample file' %}</a>
+    {% endif %}
+
+    <hr>
+
+    {% if submission %}
+    <p>{% translate 'Status' %}: <span class="status-badge {{ submission.status }}">{{ submission.get_status_display }}</span></p>
+    {% if submission.solution_file %}
+    <p class="info"><a class="download" href="{% url 'submission_file' submission.pk %}">⬇ {% translate 'Your submitted file' %}</a></p>
+    {% endif %}
+    {% endif %}
+
+    {% if can_submit %}
+        {% if submission %}
+        <h2>🔁 {% translate 'Submit again' %}</h2>
+        {% else %}
+        <h2>📤 {% translate 'Submit your solution' %}:</h2>
+        {% endif %}
+        <form method="post" enctype="multipart/form-data" class="assignment-form">
+            {% csrf_token %}
+            <label for="solution_file">{% translate 'Solution file' %}</label>
+            <input type="file" name="solution_file" id="solution_file" required>
+            <p class="hint">{% blocktranslate with size=max_upload_mb %}Maximum size: {{ size }} MB.{% endblocktranslate %} {% translate 'Allowed formats' %}: {{ allowed_extensions }}</p>
+            <label for="comment">{% translate 'Comment' %}</label>
+            <textarea name="comment" id="comment" rows="4" placeholder="{% translate 'Leave a comment (optional)' %}"></textarea>
+            <button type="submit">{% translate 'Submit' %}</button>
+        </form>
+    {% else %}
+        <p>{% translate 'This assignment has already been submitted.' %}</p>
+    {% endif %}
+</div>
+{% endblock %}

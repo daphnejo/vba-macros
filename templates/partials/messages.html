@@ -1,0 +1,11 @@
+{% load i18n %}{% if messages %}
+<div class="messages-wrapper" role="status" aria-live="polite">
+    {% for message in messages %}
+    <div class="alert {{ message.tags }}">
+        <span class="icon" aria-hidden="true">{% if message.tags == 'success' %}✅{% elif message.tags == 'info' %}ℹ️{% else %}⚠️{% endif %}</span>
+        <span class="text">{{ message }}</span>
+        <button type="button" class="close-btn" aria-label="{% translate 'Close' %}">&times;</button>
+    </div>
+    {% endfor %}
+</div>
+{% endif %}

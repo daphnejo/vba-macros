@@ -1,0 +1,20 @@
+{% extends "account/base_auth.html" %}
+{% load i18n %}
+
+{% block title %}{% translate 'Sign up' %} | MS Macros{% endblock %}
+
+{% block form %}
+<div class="form">
+    <h1>{% translate 'Sign up' %}</h1>
+    <form method="post">
+        {% csrf_token %}
+        <label for="first_name">{% translate 'First name' %}</label>
+        <input required type="text" name="first_name" id="first_name" maxlength="150"
+               placeholder="{% translate 'Enter your first name' %}" autocomplete="given-name" autofocus>
+        <label for="last_name">{% translate 'Last name' %}</label>
+        <input required type="text" name="last_name" id="last_name" maxlength="150"
+               placeholder="{% translate 'Enter your last name' %}" autocomplete="family-name">
+        <button type="submit" class="btn-auth">{% translate 'Continue' %}</button>
+    </form>
+</div>
+{% endblock %}

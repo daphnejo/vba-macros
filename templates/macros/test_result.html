@@ -1,0 +1,33 @@
+{% extends "macros/base.html" %}
+{% load i18n %}
+
+{% block title %}{% translate 'Test result' %} | MS Macros{% endblock %}
+
+{% block content %}
+<div class="result-box">
+    <h1>📊 {% translate 'Test result' %}</h1>
+    <p class="video-author">{{ modul.name }}</p>
+
+    <div class="score">
+        {% blocktranslate with total=total_questions correct=correct_answers trimmed %}
+        You answered <strong>{{ correct }}</strong> out of <strong>{{ total }}</strong> questions correctly.
+        {% endblocktranslate %}
+        <br><br>
+        {% translate 'Overall score' %}: <strong>{{ score_percent }}%</strong><br>
+        {% translate 'Grade' %}: <strong>{{ grade }}</strong>
+    </div>
+
+    <div class="result-summary">
+        <div class="result-card">
+            <h3>✅ {% translate 'Correct' %}</h3>
+            <p>{{ correct_answers }}</p>
+        </div>
+        <div class="result-card">
+            <h3>❌ {% translate 'Incorrect' %}</h3>
+            <p>{{ wrong_answers }}</p>
+        </div>
+    </div>
+
+    <a href="{% url 'test_list' %}" class="btn btn-primary">🔁 {% translate 'Back to other tests' %}</a>
+</div>
+{% endblock %}

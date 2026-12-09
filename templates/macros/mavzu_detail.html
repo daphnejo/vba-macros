@@ -1,0 +1,46 @@
+{% extends "macros/base.html" %}
+{% load i18n static %}
+
+{% block title %}{{ mavzu.title }} | MS Macros{% endblock %}
+{% block page_css %}<link rel="stylesheet" href="{% static 'css/macros/mavzu.css' %}">{% endblock %}
+
+{% block content %}
+<div class="back-nav">
+    <a href="{% url 'nazariy_qisim' %}" class="back-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M19 12H5"></path>
+            <path d="M12 19l-7-7 7-7"></path>
+        </svg>
+        {% translate 'All topics' %}
+    </a>
+</div>
+
+<div class="lesson-header">
+    <h1 class="lesson-title">{% blocktranslate with module=mavzu.modul.id order=mavzu.id %}Lesson {{ module }}.{{ order }}{% endblocktranslate %}: {{ mavzu.title }}</h1>
+    <p class="lesson-subtitle">{{ mavzu.modul.title }}</p>
+</div>
+
+<div class="content-section">
+    <div class="section-header">
+        <span class="section-icon" aria-hidden="true">📘</span>
+        <h2 class="section-title">{% translate 'Theoretical concept' %}</h2>
+    </div>
+    <div class="section-content">
+        <p>{{ mavzu.content }}</p>
+    </div>
+</div>
+
+{% if mavzu.code_example %}
+    {% include 'macros/partials/code_block.html' with code=mavzu.code_example %}
+{% endif %}
+
+<div class="content-section">
+    <div class="section-header">
+        <span class="section-icon" aria-hidden="true">🔧</span>
+        <h2 class="section-title">{% translate 'Explanation' %}</h2>
+    </div>
+    <div class="section-content">
+        <p class="explanation-text">{{ mavzu.explanation|default:"" }}</p>
+    </div>
+</div>
+{% endblock %}

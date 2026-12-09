@@ -1,0 +1,22 @@
+{% extends "macros/base.html" %}
+{% load i18n %}
+
+{% block title %}{% translate 'Assignments' %} | MS Macros{% endblock %}
+
+{% block content %}
+<div class="assignments">
+    <h1>📌 {% translate 'Assignments' %}</h1>
+
+    <div class="card-grid">
+        {% for topshiriq in topshiriqlar %}
+        <div class="assignment-card">
+            <h3>{{ topshiriq.id }}. {{ topshiriq.title }}</h3>
+            <p>{{ topshiriq.description }}</p>
+            <a href="{% url 'topshiriq_detail' topshiriq.id %}" class="btn-small">{% translate 'Details' %} →</a>
+        </div>
+        {% empty %}
+        <div class="empty-state"><i class="fa-solid fa-circle-info" aria-hidden="true"></i>{% translate 'There are no assignments yet.' %}</div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block extra_head %}
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="{% static 'css/base/layout.css' %}">
+    {% block page_css %}<link rel="stylesheet" href="{% static 'css/macros/style.css' %}">{% endblock %}
+{% endblock %}
+
+{% block body %}
+{% include 'macros/base/loader.html' %}
+{% include 'partials/messages.html' %}
+<div class="container">
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+    {% include 'macros/base/sidebar.html' %}
+    <main class="main-content" id="mainContent">
+        {% include 'macros/base/header.html' %}
+        {% block main %}
+        <div class="content">
+            {% block content %}{% endblock %}
+        </div>
+        {% endblock %}
+    </main>
+</div>
+{% endblock %}

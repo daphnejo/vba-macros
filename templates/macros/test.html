@@ -1,0 +1,32 @@
+{% extends "macros/base.html" %}
+{% load i18n %}
+
+{% block title %}{% translate 'Tests' %} | MS Macros{% endblock %}
+
+{% block content %}
+{% translate 'MS Macros tests' as hero_title %}
+{% translate 'In this section you will strengthen your theoretical knowledge of macros with tests.' as hero_description %}
+{% translate 'Get started' as primary_label %}
+{% translate 'Videos' as secondary_label %}
+{% if first_test %}{% url 'test_detail' first_test.pk as primary_url %}{% endif %}
+{% url 'video_qism' as secondary_url %}
+{% include 'macros/partials/hero.html' %}
+
+<section class="test">
+    <div class="test-inner">
+        <h2>📘 {% translate 'Online tests' %}</h2>
+
+        <div class="test-grid">
+            {% for test in testlar %}
+            <div class="test-card">
+                <div class="test-icon">🧠 {% blocktranslate with number=test.id %}Test {{ number }}{% endblocktranslate %}</div>
+                <div class="test-title">{{ test.name }}</div>
+                <a href="{% url 'test_detail' test.id %}" class="test-btn">{% translate 'Start the test' %}</a>
+            </div>
+            {% empty %}
+            <div class="empty-state"><i class="fa-solid fa-circle-info" aria-hidden="true"></i>{% translate 'There are no tests yet.' %}</div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}

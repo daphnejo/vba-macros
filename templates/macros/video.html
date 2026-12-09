@@ -1,0 +1,31 @@
+{% extends "macros/base.html" %}
+{% load i18n %}
+
+{% block title %}{% translate 'Media' %} | MS Macros{% endblock %}
+
+{% block content %}
+{% translate 'Video lessons on macros' as hero_title %}
+{% translate 'Learn faster by watching — video guides for every topic!' as hero_description %}
+{% translate 'Get started' as primary_label %}
+{% translate 'Topics' as secondary_label %}
+{% if first_video %}{% url 'video_detail' first_video.pk as primary_url %}{% endif %}
+{% url 'nazariy_qisim' as secondary_url %}
+{% include 'macros/partials/hero.html' %}
+
+<section>
+    <div class="section-header">
+        <h2 class="section-title">
+            <span class="section-title-icon"><i class="fa-solid fa-video" aria-hidden="true"></i></span>
+            {% translate 'Videos' %}
+        </h2>
+    </div>
+
+    <div class="video-grid">
+        {% for video in videos %}
+            {% include 'macros/partials/video_card.html' %}
+        {% empty %}
+            <div class="empty-state"><i class="fa-solid fa-circle-info" aria-hidden="true"></i>{% translate 'No videos yet.' %}</div>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}
