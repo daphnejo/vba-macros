@@ -111,11 +111,12 @@ WSGI_APPLICATION = "macrohub.wsgi.application"
 # ---------------------------------------------------------------------------
 DATABASE_URL = env_str("DATABASE_URL")
 if DATABASE_URL:
+    is_local_db = "localhost" in DATABASE_URL or "127.0.0.1" in DATABASE_URL
     DATABASES = {
         "default": dj_database_url.parse(
             DATABASE_URL,
             conn_max_age=600,
-            ssl_require=not DEBUG,
+            ssl_require=not is_local_db,
         )
     }
 else:

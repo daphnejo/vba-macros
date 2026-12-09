@@ -1,9 +1,3 @@
-databases:
-  - name: macrohub-db
-    plan: free
-    databaseName: macrohub
-    user: macrohub
-
 services:
   - type: web
     name: macrohub
@@ -13,9 +7,7 @@ services:
     startCommand: "gunicorn macrohub.wsgi:application"
     envVars:
       - key: DATABASE_URL
-        fromDatabase:
-          name: macrohub-db
-          property: connectionString
+        sync: false
       - key: DJANGO_SECRET_KEY
         generateValue: true
       - key: DJANGO_DEBUG
