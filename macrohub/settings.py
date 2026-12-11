@@ -199,6 +199,8 @@ EMAIL_HOST_USER = env_str("EMAIL_HOST_USER", "")
 EMAIL_HOST_PASSWORD = env_str("EMAIL_HOST_PASSWORD", "")
 EMAIL_TIMEOUT = env_int("EMAIL_TIMEOUT", 20)
 DEFAULT_FROM_EMAIL = env_str("DEFAULT_FROM_EMAIL", EMAIL_HOST_USER or "webmaster@localhost")
+BREVO_API_KEY = env_str("BREVO_API_KEY", "")
+RESEND_API_KEY = env_str("RESEND_API_KEY", "")
 
 # ---------------------------------------------------------------------------
 # External services

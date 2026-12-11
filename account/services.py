@@ -6,7 +6,9 @@ email -> name -> password -> e-mail verification -> complete.
 """
 import logging
 import secrets
+from email.utils import parseaddr
 
+import requests
 from django.conf import settings
 from django.contrib.auth.hashers import make_password
 from django.core.mail import send_mail
@@ -50,13 +52,49 @@ def generate_code() -> str:
     return f"{secrets.randbelow(1_000_000):06d}"
 
 
+def _send_via_brevo(email: str, subject: str, message: str) -> None:
+    sender_name, sender_email = parseaddr(settings.DEFAULT_FROM_EMAIL)
+    resp = requests.post(
+        "https://api.brevo.com/v3/smtp/email",
+        headers={"api-key": settings.BREVO_API_KEY, "Content-Type": "application/json"},
+        json={
+            "sender": {"name": sender_name or "MacroHub", "email": sender_email or settings.EMAIL_HOST_USER},
+            "to": [{"email": email}],
+            "subject": subject,
+            "textContent": message,
+        },
+        timeout=settings.EMAIL_TIMEOUT,
+    )
+    resp.raise_for_status()
+
+
+def _send_via_resend(email: str, subject: str, message: str) -> None:
+    resp = requests.post(
+        "https://api.resend.com/emails",
+        headers={"Authorization": f"Bearer {settings.RESEND_API_KEY}", "Content-Type": "application/json"},
+        json={
+            "from": settings.DEFAULT_FROM_EMAIL,
+            "to": [email],
+            "subject": subject,
+            "text": message,
+        },
+        timeout=settings.EMAIL_TIMEOUT,
+    )
+    resp.raise_for_status()
+
+
 def send_verification_code(email: str, code: str) -> None:
     """Send *code* to *email*. Raises :class:`VerificationEmailError` on failure."""
     subject = _("MacroHub verification code")
     message = _("Your verification code: %(code)s") % {"code": code}
     try:
-        send_mail(subject, message, settings.DEFAULT_FROM_EMAIL, [email], fail_silently=False)
-    except Exception as exc:  # SMTP errors, socket errors, misconfiguration...
+        if getattr(settings, "BREVO_API_KEY", ""):
+            _send_via_brevo(email, subject, message)
+        elif getattr(settings, "RESEND_API_KEY", ""):
+            _send_via_resend(email, subject, message)
+        else:
+            send_mail(subject, message, settings.DEFAULT_FROM_EMAIL, [email], fail_silently=False)
+    except Exception as exc:  # SMTP errors, HTTP errors, socket errors, misconfiguration...
         logger.exception("Could not send verification e-mail.")
         raise VerificationEmailError from exc
 

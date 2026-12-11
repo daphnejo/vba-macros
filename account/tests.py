@@ -1,4 +1,5 @@
 import re
+from unittest import mock
 
 from django.conf import settings
 from django.contrib.auth import get_user_model
@@ -222,3 +223,21 @@ class ProfilePageTests(TestCase):
         self.user.refresh_from_db()
         self.assertTrue(self.user.check_password("N3w-Str0ng-Pass!"))
         self.assertIn("_auth_user_id", self.client.session)
+
+
+class HttpEmailProviderTests(TestCase):
+    @override_settings(BREVO_API_KEY="brevo-test-key", RESEND_API_KEY="", DEFAULT_FROM_EMAIL="MacroHub <no-reply@example.com>")
+    def test_send_verification_code_uses_brevo_when_configured(self):
+        with mock.patch("account.services.requests.post") as post_mock:
+            post_mock.return_value.raise_for_status = mock.Mock()
+            services.send_verification_code("student@example.com", "123456")
+            post_mock.assert_called_once()
+            self.assertIn("api.brevo.com", post_mock.call_args[0][0])
+
+    @override_settings(BREVO_API_KEY="", RESEND_API_KEY="resend-test-key", DEFAULT_FROM_EMAIL="MacroHub <no-reply@example.com>")
+    def test_send_verification_code_uses_resend_when_configured(self):
+        with mock.patch("account.services.requests.post") as post_mock:
+            post_mock.return_value.raise_for_status = mock.Mock()
+            services.send_verification_code("student@example.com", "123456")
+            post_mock.assert_called_once()
+            self.assertIn("api.resend.com", post_mock.call_args[0][0])
