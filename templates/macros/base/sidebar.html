@@ -48,6 +48,14 @@
                         <span class="sidebar-text">{% translate 'Assignments' %}</span>
                     </a>
                 </li>
+                {% if user.is_authenticated %}
+                <li>
+                    <a href="{% url 'profile' %}" class="{% if current == 'profile' %}active{% endif %}" title="{% translate 'Profile' %}"{% if current == 'profile' %} aria-current="page"{% endif %}>
+                        <span class="sidebar-icon"><i class="fa-solid fa-user" aria-hidden="true"></i></span>
+                        <span class="sidebar-text">{% translate 'Profile' %}</span>
+                    </a>
+                </li>
+                {% endif %}
             </ul>
         </div>
     </nav>

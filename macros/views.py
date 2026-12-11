@@ -5,6 +5,7 @@ import os
 from django.conf import settings
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
+from django.db.models import Avg
 from django.http import FileResponse, Http404, HttpResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.template.loader import get_template
@@ -13,7 +14,17 @@ from django.utils.translation import gettext as _
 from xhtml2pdf import pisa
 
 from . import services
-from .models import AmaliyMavzu, Mavzular, TestModul, Topshiriq, YuborilganTopshiriq
+from .models import (
+    AmaliyMavzu,
+    AmaliyModul,
+    Mavzular,
+    Modullar,
+    TestModul,
+    TestNatija,
+    TestSavol,
+    Topshiriq,
+    YuborilganTopshiriq,
+)
 
 logger = logging.getLogger(__name__)
 
@@ -21,8 +32,30 @@ DASHBOARD_VIDEO_LIMIT = 3
 
 
 def dashboard(request):
+    user_progress = None
+    if request.user.is_authenticated:
+        user_tests = TestNatija.objects.filter(user=request.user)
+        avg = user_tests.aggregate(avg_score=Avg("score_percent"))["avg_score"]
+        user_progress = {
+            "tests_taken": user_tests.count(),
+            "avg_score": round(avg or 0),
+            "submissions_count": YuborilganTopshiriq.objects.filter(user=request.user).count(),
+        }
+
     return render(request, "macros/index.html", {
         "videos": services.video_lessons(limit=DASHBOARD_VIDEO_LIMIT),
+        "stats": {
+            "theory_modules": Modullar.objects.count(),
+            "theory_lessons": Mavzular.objects.count(),
+            "practice_modules": AmaliyModul.objects.count(),
+            "practice_lessons": AmaliyMavzu.objects.count(),
+            "test_modules": TestModul.objects.count(),
+            "test_questions": TestSavol.objects.count(),
+            "assignments": Topshiriq.objects.count(),
+        },
+        "recent_theory": Mavzular.objects.select_related("modul").order_by("modul_id", "order", "pk")[:4],
+        "recent_practice": AmaliyMavzu.objects.select_related("modul").order_by("modul_id", "order", "pk")[:4],
+        "user_progress": user_progress,
     })
 
 

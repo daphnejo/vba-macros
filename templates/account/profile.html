@@ -1,0 +1,213 @@
+{% extends "macros/base.html" %}
+{% load i18n %}
+
+{% block title %}{% translate 'Profile' %} | MS Macros{% endblock %}
+
+{% block content %}
+<section class="profile-hero">
+    <div class="profile-hero-main">
+        <div class="profile-avatar" aria-hidden="true">{{ initials }}</div>
+        <div class="profile-identity">
+            <div class="profile-badges">
+                {% if user.is_staff %}
+                <span class="profile-role-badge profile-role-staff">
+                    <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
+                    {% translate 'Admin' %}
+                </span>
+                {% else %}
+                <span class="profile-role-badge">
+                    <i class="fa-solid fa-graduation-cap" aria-hidden="true"></i>
+                    {% translate 'Student' %}
+                </span>
+                {% endif %}
+                <span class="profile-joined">
+                    <i class="fa-regular fa-calendar" aria-hidden="true"></i>
+                    {% translate 'Member since' %} {{ user.created_at|date:"d.m.Y" }}
+                </span>
+            </div>
+            <h1 class="profile-name">{{ user.get_full_name|default:user.email }}</h1>
+            <p class="profile-email">
+                <i class="fa-regular fa-envelope" aria-hidden="true"></i>
+                {{ user.email }}
+            </p>
+        </div>
+    </div>
+
+    <div class="profile-kpis">
+        <div class="profile-kpi">
+            <span class="profile-kpi-value">{{ tests_count }}</span>
+            <span class="profile-kpi-label">{% translate 'Tests taken' %}</span>
+        </div>
+        <div class="profile-kpi">
+            <span class="profile-kpi-value">{{ avg_score }}%</span>
+            <span class="profile-kpi-label">{% translate 'Average score' %}</span>
+        </div>
+        <div class="profile-kpi">
+            <span class="profile-kpi-value">{{ best_score }}%</span>
+            <span class="profile-kpi-label">{% translate 'Best score' %}</span>
+        </div>
+        <div class="profile-kpi">
+            <span class="profile-kpi-value">{{ submissions_count }}</span>
+            <span class="profile-kpi-label">{% translate 'Assignments' %}</span>
+        </div>
+    </div>
+</section>
+
+<div class="profile-grid">
+    <div class="profile-col">
+        <section class="profile-card">
+            <div class="profile-card-header">
+                <span class="profile-card-icon"><i class="fa-solid fa-user-pen" aria-hidden="true"></i></span>
+                <div>
+                    <h2 class="profile-card-title">{% translate 'Personal information' %}</h2>
+                    <p class="profile-card-subtitle">{% translate 'Update your display name' %}</p>
+                </div>
+            </div>
+            <form method="post" class="profile-form">
+                {% csrf_token %}
+                <input type="hidden" name="action" value="update_profile">
+                <div class="profile-form-row">
+                    <div class="profile-field">
+                        <label for="id_first_name">{% translate 'First name' %}</label>
+                        <input type="text" id="id_first_name" name="first_name" value="{{ user.first_name }}" required maxlength="150">
+                    </div>
+                    <div class="profile-field">
+                        <label for="id_last_name">{% translate 'Last name' %}</label>
+                        <input type="text" id="id_last_name" name="last_name" value="{{ user.last_name }}" required maxlength="150">
+                    </div>
+                </div>
+                <div class="profile-field">
+                    <label for="id_email_ro">{% translate 'E-mail' %}</label>
+                    <input type="email" id="id_email_ro" value="{{ user.email }}" disabled>
+                </div>
+                <div class="profile-form-actions">
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fa-solid fa-check" aria-hidden="true"></i>
+                        {% translate 'Save changes' %}
+                    </button>
+                </div>
+            </form>
+        </section>
+
+        <section class="profile-card">
+            <div class="profile-card-header">
+                <span class="profile-card-icon profile-card-icon-warning"><i class="fa-solid fa-lock" aria-hidden="true"></i></span>
+                <div>
+                    <h2 class="profile-card-title">{% translate 'Security' %}</h2>
+                    <p class="profile-card-subtitle">{% translate 'Change your account password' %}</p>
+                </div>
+            </div>
+            <form method="post" class="profile-form">
+                {% csrf_token %}
+                <input type="hidden" name="action" value="change_password">
+                <div class="profile-field">
+                    <label for="id_current_password">{% translate 'Current password' %}</label>
+                    <input type="password" id="id_current_password" name="current_password" required autocomplete="current-password">
+                </div>
+                <div class="profile-form-row">
+                    <div class="profile-field">
+                        <label for="id_new_password1">{% translate 'New password' %}</label>
+                        <input type="password" id="id_new_password1" name="new_password1" required autocomplete="new-password">
+                    </div>
+                    <div class="profile-field">
+                        <label for="id_new_password2">{% translate 'Confirm password' %}</label>
+                        <input type="password" id="id_new_password2" name="new_password2" required autocomplete="new-password">
+                    </div>
+                </div>
+                <div class="profile-form-actions">
+                    <button type="submit" class="btn btn-secondary">
+                        <i class="fa-solid fa-key" aria-hidden="true"></i>
+                        {% translate 'Update password' %}
+                    </button>
+                </div>
+            </form>
+        </section>
+    </div>
+
+    <div class="profile-col">
+        <section class="profile-card">
+            <div class="profile-card-header profile-card-header-between">
+                <div class="profile-card-header-left">
+                    <span class="profile-card-icon profile-card-icon-success"><i class="fa-solid fa-chart-line" aria-hidden="true"></i></span>
+                    <div>
+                        <h2 class="profile-card-title">{% translate 'Recent test results' %}</h2>
+                        <p class="profile-card-subtitle">{% translate 'Your latest quiz attempts' %}</p>
+                    </div>
+                </div>
+                <a href="{% url 'test_list' %}" class="profile-link">{% translate 'All tests' %} <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+            </div>
+
+            {% if test_results %}
+            <div class="activity-list">
+                {% for item in test_results %}
+                <div class="activity-item">
+                    <div class="activity-main">
+                        <div class="activity-title">{{ item.modul.name }}</div>
+                        <div class="activity-meta">
+                            <span>{{ item.created_at|date:"d.m.Y H:i" }}</span>
+                            <span>&middot;</span>
+                            <span>{{ item.correct_answers }}/{{ item.correct_answers|add:item.wrong_answers }} {% translate 'correct' %}</span>
+                        </div>
+                        <div class="activity-progress">
+                            <div class="activity-progress-bar" style="width: {{ item.score_percent }}%;"></div>
+                        </div>
+                    </div>
+                    <div class="activity-right">
+                        <span class="activity-score">{{ item.score_percent }}%</span>
+                        <span class="grade-pill {% if item.score_percent >= 90 %}grade-excellent{% elif item.score_percent >= 75 %}grade-good{% elif item.score_percent >= 60 %}grade-ok{% else %}grade-low{% endif %}">
+                            {{ item.grade_label }}
+                        </span>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            {% else %}
+            <div class="empty-state">
+                <i class="fa-solid fa-file-pen" aria-hidden="true"></i>
+                <span>{% translate 'You have not taken any tests yet.' %}</span>
+                <a href="{% url 'test_list' %}" class="btn btn-primary btn-sm">{% translate 'Take a test' %}</a>
+            </div>
+            {% endif %}
+        </section>
+
+        <section class="profile-card">
+            <div class="profile-card-header profile-card-header-between">
+                <div class="profile-card-header-left">
+                    <span class="profile-card-icon"><i class="fa-solid fa-list-check" aria-hidden="true"></i></span>
+                    <div>
+                        <h2 class="profile-card-title">{% translate 'Submitted assignments' %}</h2>
+                        <p class="profile-card-subtitle">{% translate 'Status of your uploaded solutions' %}</p>
+                    </div>
+                </div>
+                <a href="{% url 'topshiriq_list' %}" class="profile-link">{% translate 'All assignments' %} <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+            </div>
+
+            {% if submissions %}
+            <div class="activity-list">
+                {% for sub in submissions %}
+                <a href="{% url 'topshiriq_detail' sub.topshiriq.id %}" class="activity-item activity-item-link">
+                    <div class="activity-main">
+                        <div class="activity-title">{{ sub.topshiriq.title }}</div>
+                        <div class="activity-meta">
+                            <span>{{ sub.topshiriq.modul.name }}</span>
+                            <span>&middot;</span>
+                            <span>{{ sub.submitted_at|date:"d.m.Y H:i" }}</span>
+                        </div>
+                    </div>
+                    <div class="activity-right">
+                        <span class="status-pill status-{{ sub.status }}">{{ sub.get_status_display }}</span>
+                    </div>
+                </a>
+                {% endfor %}
+            </div>
+            {% else %}
+            <div class="empty-state">
+                <i class="fa-solid fa-folder-open" aria-hidden="true"></i>
+                <span>{% translate 'No assignments submitted yet.' %}</span>
+                <a href="{% url 'topshiriq_list' %}" class="btn btn-secondary btn-sm">{% translate 'Browse assignments' %}</a>
+            </div>
+            {% endif %}
+        </section>
+    </div>
+</div>
+{% endblock %}

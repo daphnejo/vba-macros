@@ -2,13 +2,18 @@
 import logging
 
 from django.contrib import messages
-from django.contrib.auth import authenticate, login, logout
+from django.contrib.auth import authenticate, login, logout, update_session_auth_hash
 from django.contrib.auth.base_user import BaseUserManager
+from django.contrib.auth.decorators import login_required
 from django.contrib.auth.password_validation import validate_password
 from django.core.exceptions import ValidationError
 from django.core.validators import validate_email
+from django.db.models import Avg, Max
 from django.shortcuts import redirect, render
 from django.utils.translation import gettext as _
+
+from macros.models import TestNatija, YuborilganTopshiriq
+from macros.services import GRADE_LABELS
 
 from . import services
 from .models import CustomUser
@@ -159,3 +164,81 @@ def log_out(request):
     if request.user.is_authenticated:
         logout(request)
     return redirect("register_email")
+
+
+def _user_initials(user) -> str:
+    parts = [p for p in (user.first_name, user.last_name) if p]
+    if parts:
+        return "".join(p[0].upper() for p in parts[:2])
+    return (user.email[:2] if user.email else "U").upper()
+
+
+@login_required
+def profile(request):
+    if request.method == "POST":
+        action = request.POST.get("action")
+        if action == "update_profile":
+            first_name = (request.POST.get("first_name") or "").strip()
+            last_name = (request.POST.get("last_name") or "").strip()
+            if not first_name or not last_name:
+                messages.error(request, _("Please enter your first and last name."))
+            else:
+                request.user.first_name = first_name[:150]
+                request.user.last_name = last_name[:150]
+                request.user.save(update_fields=["first_name", "last_name", "updated_at"])
+                messages.success(request, _("Profile updated successfully."))
+                return redirect("profile")
+        elif action == "change_password":
+            current_password = request.POST.get("current_password") or ""
+            new_password1 = request.POST.get("new_password1") or ""
+            new_password2 = request.POST.get("new_password2") or ""
+            if not request.user.check_password(current_password):
+                messages.error(request, _("Current password is incorrect."))
+            elif new_password1 != new_password2:
+                messages.error(request, _("The passwords do not match."))
+            else:
+                try:
+                    validate_password(new_password1, user=request.user)
+                except ValidationError as exc:
+                    for error in exc.messages:
+                        messages.error(request, error)
+                else:
+                    request.user.set_password(new_password1)
+                    request.user.save(update_fields=["password", "updated_at"])
+                    update_session_auth_hash(request, request.user)
+                    messages.success(request, _("Password changed successfully."))
+                    return redirect("profile")
+
+    test_results_qs = (
+        TestNatija.objects.filter(user=request.user)
+        .select_related("modul")
+        .order_by("-created_at")
+    )
+    stats = test_results_qs.aggregate(avg_score=Avg("score_percent"), best_score=Max("score_percent"))
+    test_results = [
+        {
+            "modul": r.modul,
+            "correct_answers": r.correct_answers,
+            "wrong_answers": r.wrong_answers,
+            "score_percent": r.score_percent,
+            "grade_label": GRADE_LABELS.get(r.grade, r.grade),
+            "grade_raw": r.grade,
+            "created_at": r.created_at,
+        }
+        for r in test_results_qs[:10]
+    ]
+    submissions = list(
+        YuborilganTopshiriq.objects.filter(user=request.user)
+        .select_related("topshiriq", "topshiriq__modul")
+        .order_by("-submitted_at")[:10]
+    )
+
+    return render(request, "account/profile.html", {
+        "initials": _user_initials(request.user),
+        "test_results": test_results,
+        "tests_count": test_results_qs.count(),
+        "avg_score": round(stats["avg_score"] or 0),
+        "best_score": stats["best_score"] or 0,
+        "submissions": submissions,
+        "submissions_count": YuborilganTopshiriq.objects.filter(user=request.user).count(),
+    })

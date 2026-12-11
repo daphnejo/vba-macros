@@ -89,6 +89,17 @@ class PageRenderingTests(CatalogDataMixin, TestCase):
         html = self.client.get(reverse("home")).content.decode()
         self.assertLess(html.index("js/theme.js"), html.index("css/base/theme.css"))
 
+    def test_home_shows_dashboard_stats_and_profile_progress(self):
+        response = self.client.get(reverse("home"))
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, "Module1.bas")
+        self.assertContains(response, self.mavzu.title)
+        self.assertContains(response, self.amavzu.title)
+
+        self.client.force_login(self.user)
+        response = self.client.get(reverse("home"))
+        self.assertContains(response, reverse("profile"))
+
     def test_pdf_generation(self):
         response = self.client.get(reverse("amaliy_mavzu_pdf", args=[self.amavzu.pk]))
         self.assertEqual(response.status_code, 200)

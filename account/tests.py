@@ -159,3 +159,66 @@ class AuthPagesI18nTests(TestCase):
         response = self.client.get(reverse("register_email"))
         self.assertContains(response, "data-theme-toggle")
         self.assertContains(response, reverse("set_language"))
+
+
+class ProfilePageTests(TestCase):
+    def setUp(self):
+        self.password = "Str0ng-Passw0rd!"
+        self.user = User.objects.create_user(
+            email="profile@example.com",
+            password=self.password,
+            first_name="Ali",
+            last_name="Valiyev",
+        )
+
+    def test_profile_requires_login(self):
+        response = self.client.get(reverse("profile"))
+        self.assertEqual(response.status_code, 302)
+        self.assertTrue(response["Location"].startswith(reverse("register_email")))
+
+    def test_profile_renders_for_authenticated_user(self):
+        self.client.force_login(self.user)
+        response = self.client.get(reverse("profile"))
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, "Ali Valiyev")
+        self.assertContains(response, "profile@example.com")
+
+    def test_update_profile_name(self):
+        self.client.force_login(self.user)
+        response = self.client.post(
+            reverse("profile"),
+            {"action": "update_profile", "first_name": "Vali", "last_name": "Karimov"},
+        )
+        self.assertRedirects(response, reverse("profile"))
+        self.user.refresh_from_db()
+        self.assertEqual(self.user.first_name, "Vali")
+        self.assertEqual(self.user.last_name, "Karimov")
+
+    def test_change_password_success_and_wrong_current(self):
+        self.client.force_login(self.user)
+        response = self.client.post(
+            reverse("profile"),
+            {
+                "action": "change_password",
+                "current_password": "wrong",
+                "new_password1": "N3w-Str0ng-Pass!",
+                "new_password2": "N3w-Str0ng-Pass!",
+            },
+        )
+        self.assertEqual(response.status_code, 200)
+        self.user.refresh_from_db()
+        self.assertTrue(self.user.check_password(self.password))
+
+        response = self.client.post(
+            reverse("profile"),
+            {
+                "action": "change_password",
+                "current_password": self.password,
+                "new_password1": "N3w-Str0ng-Pass!",
+                "new_password2": "N3w-Str0ng-Pass!",
+            },
+        )
+        self.assertRedirects(response, reverse("profile"))
+        self.user.refresh_from_db()
+        self.assertTrue(self.user.check_password("N3w-Str0ng-Pass!"))
+        self.assertIn("_auth_user_id", self.client.session)

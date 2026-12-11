@@ -4,20 +4,182 @@
 {% block title %}{% translate 'Home' %} | MS Macros{% endblock %}
 
 {% block content %}
-{% translate 'MS Macros lessons' as hero_title %}
-{% translate "MS | Macros is a platform that helps you learn Microsoft Office macros. You can get the material from paid courses for free. Everything in one place!" as hero_description %}
-{% translate 'Get started' as primary_label %}
-{% translate 'Videos' as secondary_label %}
-{% url 'nazariy_qisim' as primary_url %}
-{% url 'video_qism' as secondary_url %}
-{% include 'macros/partials/hero.html' %}
+<section class="dashboard-hero">
+    <div class="dashboard-hero-content">
+        <span class="hero-badge">
+            <i class="fa-solid fa-bolt" aria-hidden="true"></i>
+            Excel &amp; VBA Automation
+        </span>
+        <h1 class="dashboard-hero-title">
+            {% if user.is_authenticated and user.first_name %}
+                {% blocktrans with name=user.first_name %}Welcome back, {{ name }}!{% endblocktrans %}
+            {% else %}
+                {% translate 'MS Macros lessons' %}
+            {% endif %}
+        </h1>
+        <p class="dashboard-hero-description">
+            {% translate "MS | Macros is a platform that helps you learn Microsoft Office macros. You can get the material from paid courses for free. Everything in one place!" %}
+        </p>
+        <div class="hero-buttons">
+            <a href="{% url 'nazariy_qisim' %}" class="btn btn-primary">
+                <i class="fa-solid fa-rocket" aria-hidden="true"></i>
+                {% translate 'Get started' %}
+            </a>
+            <a href="{% url 'amaliy_qisim' %}" class="btn btn-secondary">
+                <i class="fa-solid fa-code" aria-hidden="true"></i>
+                {% translate 'Practice' %}
+            </a>
+        </div>
+    </div>
 
-<section>
-    <div class="section-header">
+    <div class="hero-code-card" aria-hidden="true">
+        <div class="hero-code-bar">
+            <span class="dot dot-red"></span>
+            <span class="dot dot-yellow"></span>
+            <span class="dot dot-green"></span>
+            <span class="hero-code-filename">Module1.bas</span>
+        </div>
+        <pre class="hero-code-body"><code><span class="kw">Sub</span> <span class="fn">FormatReport</span>()
+    <span class="kw">Dim</span> ws <span class="kw">As</span> Worksheet
+    <span class="kw">Set</span> ws = ActiveSheet
+    ws.Range(<span class="str">"A1:D1"</span>).Font.Bold = <span class="kw">True</span>
+    ws.Columns.AutoFit
+    MsgBox <span class="str">"Tayyor!"</span>, vbInformation
+<span class="kw">End Sub</span></code></pre>
+    </div>
+</section>
+
+<section class="dashboard-section">
+    <div class="tracks-grid">
+        <a href="{% url 'nazariy_qisim' %}" class="track-card track-indigo">
+            <div class="track-icon"><i class="fa-solid fa-brain" aria-hidden="true"></i></div>
+            <div class="track-body">
+                <div class="track-count">{{ stats.theory_lessons }}</div>
+                <div class="track-title">{% translate 'Theory' %}</div>
+                <div class="track-meta">{{ stats.theory_modules }} {% translate 'modules' %}</div>
+            </div>
+            <i class="fa-solid fa-arrow-right track-arrow" aria-hidden="true"></i>
+        </a>
+
+        <a href="{% url 'amaliy_qisim' %}" class="track-card track-amber">
+            <div class="track-icon"><i class="fa-solid fa-shapes" aria-hidden="true"></i></div>
+            <div class="track-body">
+                <div class="track-count">{{ stats.practice_lessons }}</div>
+                <div class="track-title">{% translate 'Practice' %}</div>
+                <div class="track-meta">{{ stats.practice_modules }} {% translate 'modules' %}</div>
+            </div>
+            <i class="fa-solid fa-arrow-right track-arrow" aria-hidden="true"></i>
+        </a>
+
+        <a href="{% url 'test_list' %}" class="track-card track-emerald">
+            <div class="track-icon"><i class="fa-solid fa-file-pen" aria-hidden="true"></i></div>
+            <div class="track-body">
+                <div class="track-count">{{ stats.test_questions }}</div>
+                <div class="track-title">{% translate 'Tests' %}</div>
+                <div class="track-meta">{{ stats.test_modules }} {% translate 'quizzes' %}</div>
+            </div>
+            <i class="fa-solid fa-arrow-right track-arrow" aria-hidden="true"></i>
+        </a>
+
+        <a href="{% url 'topshiriq_list' %}" class="track-card track-rose">
+            <div class="track-icon"><i class="fa-solid fa-list-check" aria-hidden="true"></i></div>
+            <div class="track-body">
+                <div class="track-count">{{ stats.assignments }}</div>
+                <div class="track-title">{% translate 'Assignments' %}</div>
+                <div class="track-meta">{% translate 'Hands-on tasks' %}</div>
+            </div>
+            <i class="fa-solid fa-arrow-right track-arrow" aria-hidden="true"></i>
+        </a>
+    </div>
+</section>
+
+{% if user.is_authenticated and user_progress %}
+<section class="dashboard-section">
+    <div class="progress-banner">
+        <div class="progress-banner-info">
+            <div class="progress-banner-icon"><i class="fa-solid fa-trophy" aria-hidden="true"></i></div>
+            <div>
+                <h2 class="progress-banner-title">{% translate 'Your learning progress' %}</h2>
+                <p class="progress-banner-subtitle">
+                    {% blocktrans with tests=user_progress.tests_taken avg=user_progress.avg_score subs=user_progress.submissions_count %}
+                        {{ tests }} tests completed &middot; {{ avg }}% average score &middot; {{ subs }} assignments submitted
+                    {% endblocktrans %}
+                </p>
+            </div>
+        </div>
+        <a href="{% url 'profile' %}" class="btn btn-primary btn-sm">
+            <i class="fa-solid fa-user" aria-hidden="true"></i>
+            {% translate 'View profile' %}
+        </a>
+    </div>
+</section>
+{% endif %}
+
+<section class="dashboard-section">
+    <div class="quick-lessons-grid">
+        <div class="quick-panel">
+            <div class="quick-panel-header">
+                <h2 class="quick-panel-title">
+                    <span class="section-title-icon"><i class="fa-solid fa-book-open" aria-hidden="true"></i></span>
+                    {% translate 'Theory lessons' %}
+                </h2>
+                <a href="{% url 'nazariy_qisim' %}" class="profile-link">
+                    {% translate 'View all' %} <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                </a>
+            </div>
+            <div class="quick-list">
+                {% for item in recent_theory %}
+                <a href="{% url 'mavzu_detail' item.pk %}" class="quick-list-item">
+                    <div class="quick-list-num">{{ forloop.counter }}</div>
+                    <div class="quick-list-body">
+                        <div class="quick-list-title">{{ item.title }}</div>
+                        <div class="quick-list-meta">{{ item.modul.title }}</div>
+                    </div>
+                    <i class="fa-solid fa-chevron-right quick-list-chevron" aria-hidden="true"></i>
+                </a>
+                {% empty %}
+                <div class="empty-state">{% translate 'No theory lessons yet.' %}</div>
+                {% endfor %}
+            </div>
+        </div>
+
+        <div class="quick-panel">
+            <div class="quick-panel-header">
+                <h2 class="quick-panel-title">
+                    <span class="section-title-icon"><i class="fa-solid fa-laptop-code" aria-hidden="true"></i></span>
+                    {% translate 'Practice lessons' %}
+                </h2>
+                <a href="{% url 'amaliy_qisim' %}" class="profile-link">
+                    {% translate 'View all' %} <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                </a>
+            </div>
+            <div class="quick-list">
+                {% for item in recent_practice %}
+                <a href="{% url 'amaliy_detail' item.pk %}" class="quick-list-item">
+                    <div class="quick-list-num quick-list-num-amber">{{ forloop.counter }}</div>
+                    <div class="quick-list-body">
+                        <div class="quick-list-title">{{ item.title }}</div>
+                        <div class="quick-list-meta">{{ item.modul.name }}</div>
+                    </div>
+                    <i class="fa-solid fa-chevron-right quick-list-chevron" aria-hidden="true"></i>
+                </a>
+                {% empty %}
+                <div class="empty-state">{% translate 'No practice lessons yet.' %}</div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="dashboard-section">
+    <div class="section-header section-header-between">
         <h2 class="section-title">
             <span class="section-title-icon"><i class="fa-solid fa-video" aria-hidden="true"></i></span>
             {% translate 'Videos' %}
         </h2>
+        <a href="{% url 'video_qism' %}" class="profile-link">
+            {% translate 'All videos' %} <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+        </a>
     </div>
 
     <div class="video-grid">
